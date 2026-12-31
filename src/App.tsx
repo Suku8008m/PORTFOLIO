@@ -353,15 +353,11 @@ export default function App() {
                   return (
                     <article
                       key={project.id}
-                      className="group bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#A1A1AA] rounded-2xl overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors"
+                      className="group bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#A1A1AA] rounded-2xl overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors shadow-[0_1px_3px_rgba(10,10,11,0.03)]"
                     >
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProjectId(project.id)}
-                        className="lg:col-span-6 text-left border-b lg:border-b-0 lg:border-r border-[#E4E4E7] focus-visible:outline-none"
-                      >
+                      <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[#E4E4E7]">
                         <ProjectVisual project={project} featured />
-                      </button>
+                      </div>
 
                       <div className="lg:col-span-6 p-7 sm:p-9 bg-white flex flex-col justify-between gap-7">
                         <div>
@@ -390,31 +386,36 @@ export default function App() {
                             {project.tagline}
                           </p>
 
-                          <ul className="mt-5 space-y-2 text-xs sm:text-sm text-[#52525B]">
-                            <li className="flex gap-2.5">
-                              <span className="font-mono text-[#1D4ED8] shrink-0">—</span>
-                              <span>
-                                Patient, doctor &amp; admin dashboards with HTTP-only JWT cookie
-                                RBAC &amp; 3-minute email OTP
-                              </span>
-                            </li>
-                            <li className="flex gap-2.5">
-                              <span className="font-mono text-[#1D4ED8] shrink-0">—</span>
-                              <span>
-                                15-minute temporary slot reservations with automated cleanup to
-                                prevent double bookings
-                              </span>
-                            </li>
-                            <li className="flex gap-2.5">
-                              <span className="font-mono text-[#1D4ED8] shrink-0">—</span>
-                              <span>
-                                Razorpay payments, Cloudinary media, rate limiting &amp; AI chatbot
-                              </span>
-                            </li>
-                          </ul>
+                          {/* Verified Architecture Highlight Trio */}
+                          <div className="grid grid-cols-3 gap-4 my-6 py-4 border-y border-[#E4E4E7]">
+                            <div>
+                              <p className="font-display text-lg sm:text-xl font-semibold text-[#0A0A0B] tabular-nums">
+                                3 Roles
+                              </p>
+                              <p className="text-[11px] text-[#71717A] mt-0.5">
+                                Patient · Doctor · Admin
+                              </p>
+                            </div>
+                            <div>
+                              <p className="font-display text-lg sm:text-xl font-semibold text-[#0A0A0B] tabular-nums">
+                                15-min
+                              </p>
+                              <p className="text-[11px] text-[#71717A] mt-0.5">
+                                Slot hold &amp; cleanup
+                              </p>
+                            </div>
+                            <div>
+                              <p className="font-display text-lg sm:text-xl font-semibold text-[#0A0A0B] tabular-nums">
+                                3-min
+                              </p>
+                              <p className="text-[11px] text-[#71717A] mt-0.5">
+                                Brevo OTP + JWT
+                              </p>
+                            </div>
+                          </div>
 
-                          <p className="text-xs font-mono text-[#71717A] mt-5">
-                            {project.stack.slice(0, 7).join(' · ')}
+                          <p className="text-xs font-mono text-[#71717A]">
+                            {project.stack.slice(0, 8).join(' · ')}
                           </p>
                         </div>
 
@@ -543,10 +544,10 @@ export default function App() {
                 {CONCEPT_IDEAS.map((idea) => (
                   <div
                     key={idea.index}
-                    className="py-4 grid sm:grid-cols-12 gap-2 sm:gap-4 items-baseline text-sm"
+                    className="py-4 px-2 -mx-2 rounded-lg grid sm:grid-cols-12 gap-2 sm:gap-4 items-baseline text-sm transition-colors hover:bg-[#FAFAFA]"
                   >
                     <div className="sm:col-span-4 flex items-baseline gap-3">
-                      <span className="font-mono text-xs tabular-nums text-[#71717A]">
+                      <span className="font-mono text-xs tabular-nums text-[#1D4ED8]">
                         {idea.index}
                       </span>
                       <span className="font-medium text-[#0A0A0B]">{idea.name}</span>

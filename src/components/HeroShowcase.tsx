@@ -15,7 +15,7 @@ export function HeroShowcase({ profile, configuredCount }: HeroShowcaseProps) {
 
   return (
     <aside
-      className="h-full bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6"
+      className="h-full bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_1px_3px_rgba(10,10,11,0.04)]"
       aria-label="Candidate summary"
     >
       <div className="space-y-5">
